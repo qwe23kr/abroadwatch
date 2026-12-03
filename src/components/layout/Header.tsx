@@ -51,6 +51,14 @@ export function Header({ locale, traveler }: HeaderProps) {
             </Link>
           )}
           {traveler && (
+            <Link
+              href={`/${traveler.code}/claims`}
+              className="rounded-full px-4 py-2.5 text-sm font-bold text-[#52645e] transition hover:bg-white hover:text-[#0f766e]"
+            >
+              {traveler.language === "ko" ? "보험 청구 서류" : "Insurance claims"}
+            </Link>
+          )}
+          {traveler && siteConfig.enableAffiliateUi && (
             <div className="group relative">
               <button
                 type="button"

@@ -15,6 +15,8 @@ export const siteConfig = {
   },
   /** Google Analytics 4 측정 ID */
   gaMeasurementId: "G-123Z5X8X27",
+  /** Google AdSense 게시자 ID */
+  adsenseClientId: "ca-pub-5495602989008149",
   /** Google Search Console 소유 확인 */
   googleSiteVerification: "kxcfVDsuqZgaprqcwiVTe3Stc9JEqfjfq-9ORpkP0NU",
   /** 네이버 서치어드바이저 소유 확인 */
@@ -23,6 +25,8 @@ export const siteConfig = {
   bingSiteVerification: "6D861D63FA75FAE65BB7047C06925ACC",
   /** emrldco 트래킹 스크립트 */
   emrldScriptUrl: "https://emrldco.com/NTQxMDA0.js?t=541004",
+  /** 애드센스 심사 기간에는 헤더 제휴 링크·외부 제휴 트래커를 비활성화 */
+  enableAffiliateUi: process.env.NEXT_PUBLIC_ENABLE_AFFILIATES === "true",
   defaultLocale: "ko" as const,
   locales: ["ko", "en"] as const,
   twitterHandle: "@abroadwatch",

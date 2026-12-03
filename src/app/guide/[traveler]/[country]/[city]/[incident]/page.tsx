@@ -92,12 +92,22 @@ export default async function TravelerGuidePage({ params }: Props) {
     (match) => ({ title: match[1], detail: match[2] }),
   );
   const hashtag = (value: string) => `#${value.replace(/[\s·・,.'’/()\-]/g, "")}`;
+  // 검색 페이지(noindex)로의 이탈을 줄이고 실제 가치 있는 허브·체크리스트 페이지로 내부 링크를 연결
   const tags = [
-    { label: hashtag(`${cityName}${tagCopy.city}`), href: `/${traveler}/search?query=${encodeURIComponent(cityName)}` },
-    { label: hashtag(incidentName), href: `/${traveler}/search?incident=${incident}` },
-    { label: hashtag(`${countryName}${tagCopy.country}`), href: `/${traveler}/search?query=${encodeURIComponent(countryName)}` },
-    { label: hashtag(`${profile.nativeName}${tagCopy.traveler}`), href: `/${traveler}` },
-    { label: hashtag(tagCopy.guide), href: `/${traveler}/search?incident=${incident}` },
+    { label: hashtag(`${cityName}${tagCopy.city}`), href: `/${traveler}/${country}/${city}` },
+    { label: hashtag(`${countryName}${tagCopy.country}`), href: `/${traveler}/${country}` },
+    {
+      label: profile.language === "ko" ? "#보험청구서류" : hashtag(incidentName),
+      href: `/${traveler}/claims`,
+    },
+    {
+      label: profile.language === "ko" ? "#출국전준비" : hashtag(`${profile.nativeName}${tagCopy.traveler}`),
+      href: `/${traveler}/prepare`,
+    },
+    {
+      label: profile.language === "ko" ? "#휴대폰분실체크리스트" : hashtag(tagCopy.guide),
+      href: `/${traveler}/tools/lost-phone`,
+    },
   ];
   const relatedCitiesLabel = ({
     ko: "관련 도시 가이드",

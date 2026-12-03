@@ -19,6 +19,8 @@ const replacements = [
   ['time="2–4 weeks"', 'time="Confirm with insurer"'],
   ['time: "2~4주"', 'time: "보험사 확인"'],
   ['time: "2–4 weeks"', 'time: "Confirm with insurer"'],
+  ["보험 직접 청구(直付)?", "여행자보험 병원 직접 청구(캐시리스)가 가능한가요?"],
+  [" · 당일 발급 후기(클린스마일)", ""],
 ] as const;
 let changed = 0;
 for (const file of [...filesIn("content").filter((file) => file.endsWith(".mdx")), "scripts/ko-terms.ts", "scripts/city-data.ts", "scripts/generate-mdx.ts"]) {
@@ -27,6 +29,8 @@ for (const file of [...filesIn("content").filter((file) => file.endsWith(".mdx")
   for (const [from, to] of replacements) next = next.replaceAll(from, to);
   // A search results page does not establish a reported experience.
   next = next.replace(/<ReviewNote\b[^>]*url="https:\/\/(?:www\.)?reddit\.com\/[^"\n]*"[^>]*>[\s\S]*?<\/ReviewNote>\s*/g, "");
+  // Remove orphaned empty review headings left behind after untraceable testimonials were stripped.
+  next = next.replace(/\n## (?:Patterns repeated in traveler reports|여행자의 체험담에서 반복 확인된 점|旅行者の体験談で繰り返し確認された点|旅客经验中反复出现的问题|旅客經驗中反覆出現的問題|รูปแบบที่พบซ้ำในประสบการณ์นักเดินทาง|Những điểm lặp lại trong chia sẻ của du khách)\s*(?=\n## |\s*$)/g, "\n");
   // A national mission directory plus the reader's city is not a verified office location.
   if (file.endsWith(".mdx") && !/[\\/](ko|kr|en)[\\/]/.test(file)) {
     next = next.replace(/(<ContactCard\s+name="([^"]+)"\s+phone="[^"]+"\s+website="[^"]+"\s+note="[^"]*"\s*\/>\s*)<GoogleMap\s+query="[^"]+"\s+title="\2"\s*\/>/g, "$1");

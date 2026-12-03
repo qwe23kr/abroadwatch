@@ -92,6 +92,17 @@ export function MobileNav({ locale, traveler }: MobileNavProps) {
                 </li>
               )}
               {traveler && (
+                <li>
+                  <Link
+                    href={`/${traveler.code}/claims`}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  >
+                    {traveler.language === "ko" ? "보험 청구 서류" : "Insurance claims"}
+                  </Link>
+                </li>
+              )}
+              {traveler && siteConfig.enableAffiliateUi && (
                 <li className="pt-4">
                   <p className="flex items-center gap-2 px-3 pb-2 text-[10px] font-black tracking-[.14em] text-[#9a4d0d]">
                     <span className="rounded-full bg-[#e45c2f] px-1.5 py-0.5 text-[9px] tracking-[.08em] text-white">HOT</span>

@@ -157,61 +157,71 @@ We aim to respond within 2-3 business days.
   privacy: {
     title: { ko: "개인정보처리방침", en: "Privacy Policy" },
     description: {
-      ko: "AbroadWatch 개인정보처리방침입니다.",
-      en: "AbroadWatch Privacy Policy.",
+      ko: "AbroadWatch 개인정보처리방침 및 쿠키·광고 설정 안내입니다.",
+      en: "AbroadWatch Privacy Policy, cookies, and advertising disclosure.",
     },
     content: {
       ko: `
-최종 업데이트: 2026년 6월 18일
+최종 업데이트: 2026년 12월 3일
 
 ## 수집하는 정보
 
-AbroadWatch는 현재 사용자 계정을 운영하지 않으며 이름, 주소, 여권번호 같은 민감한 개인정보를 직접 입력받지 않습니다.
+AbroadWatch는 현재 별도의 회원가입이나 로그인 기능을 운영하지 않으며, 이름·주민등록번호·여권번호·연락처 같은 민감한 개인정보를 직접 입력받거나 서버에 저장하지 않습니다. 체크리스트 기능의 진행 상태는 이용자의 브라우저 로컬 저장소(localStorage)에만 저장되며 언제든 초기화할 수 있습니다.
 
-## 자동 수집 정보
+## 자동 수집 정보 및 분석 도구
 
-서비스 개선을 위해 Google Analytics가 다음 정보를 자동 수집할 수 있습니다.
+서비스 품질 개선과 오류 파악을 위해 Google Analytics(GA4)가 다음 비식별 정보를 자동 수집할 수 있습니다.
 
-- 익명화된 IP 주소
-- 브라우저와 기기 정보
-- 방문 페이지
-- 방문 시간
+- 익명화된 IP 주소 및 대략적 접속 지역
+- 브라우저 유형, 운영체제, 기기 정보
+- 방문한 페이지, 체류 시간, 버튼 클릭 이벤트
+- 유입 경로 및 방문 일시
 
-## 쿠키
+## 쿠키 및 Google AdSense 광고 게재
 
-Google Analytics는 방문 통계를 위해 쿠키를 사용할 수 있습니다. 브라우저 설정에서 쿠키 저장을 제한할 수 있습니다.
+본 사이트는 향후 또는 현재 Google AdSense를 포함한 제3자 광고 네트워크의 광고를 게재할 수 있습니다.
 
-## 제3자 서비스
+- Google을 포함한 제3자 공급업체는 이용자가 본 사이트 또는 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재하기 위해 쿠키를 사용합니다.
+- Google의 광고 쿠키 사용으로 Google 및 파트너는 이용자의 본 사이트 및 기타 인터넷 사이트 방문 기록을 기반으로 맞춤형 광고를 제공할 수 있습니다.
+- 이용자는 [Google 광고 설정](https://adssettings.google.com)에서 맞춤형 광고를 언제든 해제할 수 있으며, [www.aboutads.info](https://www.aboutads.info)를 통해 제3자 공급업체의 맞춤형 광고용 쿠키 사용을 거부할 수도 있습니다.
+- 브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있으나, 일부 편의 기능(체크리스트 저장 등)의 동작이 제한될 수 있습니다.
 
-Google을 포함한 제3자 서비스 제공자는 방문 기록을 기반으로 광고 또는 분석 서비스를 제공할 수 있습니다. 관련 법령이 요구하는 지역에서는 필요한 동의 절차를 적용합니다.
+## 관련 법령 준수 및 동의 절차
 
-## 문의
+유럽경제지역(EEA), 영국, 스위스 및 관련 개인정보 보호 법령이 적용되는 지역에서는 법령이 요구하는 쿠키·광고 동의 절차(CMP)를 적용합니다.
 
-개인정보 관련 문의: contact@abroadwatch.com
+## 개인정보 관련 문의
+
+개인정보처리방침 및 쿠키 설정에 관한 문의: contact@abroadwatch.com
       `.trim(),
       en: `
-Last updated: June 18, 2026
+Last updated: December 3, 2026
 
 ## Information We Collect
 
-AbroadWatch does not currently operate user accounts and does not directly collect sensitive personal information such as names, addresses, or passport numbers.
+AbroadWatch does not operate user accounts and does not directly collect or store sensitive personal information such as names, addresses, or passport numbers on our servers. Interactive checklist progress is stored only in your browser's local storage and can be cleared at any time.
 
 ## Automatically Collected Information
 
-Google Analytics may collect information for service improvement:
+Google Analytics (GA4) may collect anonymized usage information for service improvement:
 
-- Anonymized IP address
-- Browser and device information
-- Pages visited
-- Visit timestamps
+- Anonymized IP address and approximate region
+- Browser type, operating system, and device information
+- Pages visited, engagement time, and interaction events
+- Referral source and visit timestamps
 
-## Cookies
+## Cookies and Google AdSense Advertising
 
-Google Analytics may use cookies for traffic measurement. You can restrict cookie storage in your browser settings.
+This site may display advertisements served by third-party vendors, including Google AdSense.
 
-## Third-party Services
+- Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.
+- Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.
+- Users may opt out of personalized advertising by visiting [Google Ads Settings](https://adssettings.google.com) or opt out of third-party vendor cookies for personalized advertising by visiting [www.aboutads.info](https://www.aboutads.info).
+- You can restrict or delete cookies in your browser settings at any time.
 
-Third-party vendors, including Google, may use cookies to serve ads or analytics based on prior visits. Where required by law, we apply the required consent process.
+## Regional Consent Requirements
+
+Where required by applicable privacy laws (such as in the EEA, UK, or Switzerland), we apply the required consent process before using advertising or analytics cookies.
 
 ## Contact
 

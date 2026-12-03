@@ -18,7 +18,7 @@ const notoSansKr = Noto_Sans_KR({
   display: "swap",
 });
 
-/** 루트 레이아웃 — HTML shell, 글 "#globals.css" */
+/** 루트 레이아웃 — HTML shell, 글 "#globals.css", Google AdSense 및 GA4 연동 */
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -26,6 +26,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${inter.variable} ${notoSansKr.variable} h-full`}>
+      <head>
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.adsenseClientId}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="site-shell min-h-full flex flex-col font-sans text-[#10221d] antialiased">
         {children}
         <GoogleAnalytics />
@@ -42,5 +49,8 @@ export const metadata: Metadata = {
       "naver-site-verification": siteConfig.naverSiteVerification,
       "msvalidate.01": siteConfig.bingSiteVerification,
     },
+  },
+  other: {
+    "google-adsense-account": siteConfig.adsenseClientId,
   },
 };

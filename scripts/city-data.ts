@@ -35,7 +35,7 @@ export const cityDataRegistry: Record<string, CityData> = {
       phone: "+81-3-3455-2601",
       hours: { ko: "여권 접수 평일 09:00–16:00", en: "Passport intake weekdays 09:00–16:00" },
       website: "https://overseas.mofa.go.kr/jp-ko",
-      note: { ko: "아자부주반역 10번 출구 · 당일 발급 후기(클린스마일)", en: "Azabu-Juban Stn · same-day cases reported" },
+      note: { ko: "아자부주반역 10번 출구", en: "Azabu-Juban Stn · same-day cases reported" },
       mapQuery: "Embassy of South Korea Tokyo Mita 2-5-10",
     },
     police: [

@@ -16,7 +16,11 @@ import {
   type Locale,
 } from "./site-config";
 import { getTravelerCity, getTravelerCountry } from "./traveler-destinations";
-import { isAdsenseReadyTravelerProfile } from "./quality";
+import {
+  isAdsenseReadyCity,
+  isAdsenseReadyGuide,
+  isAdsenseReadyTravelerProfile,
+} from "./quality";
 import type { TravelerProfile } from "./traveler-profiles";
 import { travelerIncident, travelerName, travelerUi } from "./traveler-ui";
 
@@ -65,7 +69,8 @@ export function travelerPath(profile: TravelerProfile, suffix = "") {
 export function travelerAlternateLanguages(
   profile: TravelerProfile,
   suffix = "",
-): Record<string, string> {
+): Record<string, string> | undefined {
+  if (!isAdsenseReadyTravelerProfile(profile)) return undefined;
   return {
     [profile.htmlLang]: `${siteConfig.url}${travelerPath(profile, suffix)}`,
     "x-default": `${siteConfig.url}${travelerPath(profile, suffix)}`,
@@ -257,7 +262,9 @@ export function buildTravelerGuideMetadata(
       site: siteConfig.twitterHandle,
       images: [OG_IMAGE.url],
     },
-    robots: isAdsenseReadyTravelerProfile(profile) ? INDEXABLE_ROBOTS : NOINDEX_ROBOTS,
+    robots: isAdsenseReadyGuide(profile.code, country, city, incident)
+      ? INDEXABLE_ROBOTS
+      : NOINDEX_ROBOTS,
   };
 }
 
@@ -272,24 +279,38 @@ export function buildTravelerCountryMetadata(
   );
   const suffix = `/${country}`;
   const canonicalUrl = `${siteConfig.url}${travelerPath(profile, suffix)}`;
-  const title = `${countryName} travel emergency guide for ${profile.nativeName}`;
+  const isKo = profile.language === "ko";
+  const title = isKo
+    ? `${countryName} 여행 비상 대처 가이드 | 병원·여권·휴대폰 분실`
+    : `${countryName} travel emergency guide for ${profile.nativeName}`;
   const description = truncateMetaDescription(
-    `${countryName} emergency guide for ${profile.nativeName}: lost passport, phone, wallet, hospital, police report, and travel scam steps by city.`,
+    isKo
+      ? `${countryName} 주요 도시별 병원·응급실 이용법, 여권·휴대폰·지갑 분실, 경찰 신고, 여행 사기 대처 절차와 공관 연락처를 정리했습니다.`
+      : `${countryName} emergency guide for ${profile.nativeName}: lost passport, phone, wallet, hospital, police report, and travel scam steps by city.`,
   );
 
   return {
     title,
     description,
     icons: siteIcons,
-    keywords: [
-      `${countryName} lost passport`,
-      `${countryName} emergency number`,
-      `${countryName} police report`,
-      `${countryName} hospital`,
-      `${countryName} travel scam`,
-      profile.nativeName,
-      siteConfig.name,
-    ],
+    keywords: isKo
+      ? [
+          `${countryName} 여권 분실`,
+          `${countryName} 긴급번호`,
+          `${countryName} 경찰 신고`,
+          `${countryName} 병원`,
+          `${countryName} 여행 사기`,
+          siteConfig.name,
+        ]
+      : [
+          `${countryName} lost passport`,
+          `${countryName} emergency number`,
+          `${countryName} police report`,
+          `${countryName} hospital`,
+          `${countryName} travel scam`,
+          profile.nativeName,
+          siteConfig.name,
+        ],
     alternates: {
       canonical: canonicalUrl,
       languages: travelerAlternateLanguages(profile, suffix),
@@ -331,25 +352,40 @@ export function buildTravelerCityMetadata(
   );
   const suffix = `/${country}/${city}`;
   const canonicalUrl = `${siteConfig.url}${travelerPath(profile, suffix)}`;
-  const title = `${cityName} emergency guide for ${profile.nativeName}`;
+  const isKo = profile.language === "ko";
+  const title = isKo
+    ? `${cityName} 여행 비상 대처 가이드 | 병원·여권 분실·경찰 신고`
+    : `${cityName} emergency guide for ${profile.nativeName}`;
   const description = truncateMetaDescription(
-    `${cityName}, ${countryName} emergency guide for ${profile.nativeName}: what to do for lost passport, lost phone, hospital care, police reports, and scams.`,
+    isKo
+      ? `${countryName} ${cityName} 여행 중 병원·응급실 이용, 여권·휴대폰·지갑 분실, 경찰 신고, 사기 피해 시 필요한 현지 기관과 단계별 대응 절차를 확인하세요.`
+      : `${cityName}, ${countryName} emergency guide for ${profile.nativeName}: what to do for lost passport, lost phone, hospital care, police reports, and scams.`,
   );
 
   return {
     title,
     description,
     icons: siteIcons,
-    keywords: [
-      `${cityName} lost passport`,
-      `${cityName} lost phone`,
-      `${cityName} police report`,
-      `${cityName} hospital`,
-      `${cityName} travel scam`,
-      countryName,
-      profile.nativeName,
-      siteConfig.name,
-    ],
+    keywords: isKo
+      ? [
+          `${cityName} 여권 분실`,
+          `${cityName} 휴대폰 분실`,
+          `${cityName} 경찰 신고`,
+          `${cityName} 병원`,
+          `${cityName} 여행 사기`,
+          countryName,
+          siteConfig.name,
+        ]
+      : [
+          `${cityName} lost passport`,
+          `${cityName} lost phone`,
+          `${cityName} police report`,
+          `${cityName} hospital`,
+          `${cityName} travel scam`,
+          countryName,
+          profile.nativeName,
+          siteConfig.name,
+        ],
     alternates: {
       canonical: canonicalUrl,
       languages: travelerAlternateLanguages(profile, suffix),
@@ -370,7 +406,9 @@ export function buildTravelerCityMetadata(
       site: siteConfig.twitterHandle,
       images: [OG_IMAGE.url],
     },
-    robots: isAdsenseReadyTravelerProfile(profile) ? INDEXABLE_ROBOTS : NOINDEX_ROBOTS,
+    robots: isAdsenseReadyCity(profile.code, country, city)
+      ? INDEXABLE_ROBOTS
+      : NOINDEX_ROBOTS,
   };
 }
 

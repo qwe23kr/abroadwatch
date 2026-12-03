@@ -7,7 +7,7 @@ import { EmrldTracker } from "@/components/analytics/EmrldTracker";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { isProductionRuntime } from "@/lib/runtime";
 import { getTravelerProfile, travelerProfiles } from "@/lib/traveler-profiles";
-import type { Locale } from "@/lib/site-config";
+import { siteConfig, type Locale } from "@/lib/site-config";
 
 export function generateStaticParams() {
   return travelerProfiles.map((profile) => ({ traveler: profile.code }));
@@ -24,7 +24,7 @@ export default async function TravelerLayout({
   const profile = getTravelerProfile(traveler);
   if (!profile) notFound();
   const locale: Locale = traveler === "kr" ? "ko" : "en";
-  const enableThirdParty = isProductionRuntime();
+  const enableAffiliateTracker = isProductionRuntime() && siteConfig.enableAffiliateUi;
 
   return (
     <>
@@ -32,7 +32,7 @@ export default async function TravelerLayout({
       <Header locale={locale} traveler={profile} />
       <main className="flex-1">{children}</main>
       <Footer locale={locale} traveler={profile} />
-      {enableThirdParty && <EmrldTracker />}
+      {enableAffiliateTracker && <EmrldTracker />}
       <ResponseAnalytics traveler={profile.code} />
       <ServiceWorkerRegister />
     </>
