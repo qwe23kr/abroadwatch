@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { Locale } from "@/lib/site-config";
+import { adsenseReadyTravelerCodes } from "@/lib/quality";
 import {
   getTravelerByCountryCode,
   getTravelerProfile,
@@ -11,6 +12,13 @@ import {
 } from "@/lib/traveler-profiles";
 
 const STORAGE_KEY = "abroadwatch-nationality";
+
+/** 현재 색인·공개 대상인 국적 프로필 목록만 드롭다운에 노출합니다. */
+const visibleTravelerProfiles = travelerProfiles.filter((item) =>
+  adsenseReadyTravelerCodes.includes(
+    item.code as (typeof adsenseReadyTravelerCodes)[number],
+  ),
+);
 
 function isNationalityCode(value: string): value is TravelerCountryCode {
   return Boolean(getTravelerByCountryCode(value));
@@ -59,6 +67,11 @@ export function NationalitySelector({ locale }: { locale: Locale }) {
     }
   };
 
+  // 단일 국적 집중 운영 기간에는 불필요한 noindex 다국어 전환 UI를 숨깁니다.
+  if (visibleTravelerProfiles.length <= 1) {
+    return null;
+  }
+
   return (
     <label className="relative inline-flex items-center gap-1.5">
       <span className="hidden text-xs font-medium text-gray-500 xl:inline">
@@ -70,7 +83,7 @@ export function NationalitySelector({ locale }: { locale: Locale }) {
         aria-label={locale === "ko" ? "국적 선택" : "Select nationality"}
         className="h-10 w-[7.5rem] cursor-pointer rounded-full border border-[#173c32]/15 bg-white px-3 text-sm font-bold text-[#31443d] shadow-sm outline-none transition hover:border-[#0f766e]/40 focus:border-[#0f766e] focus:ring-2 focus:ring-[#0f766e]/10 min-[400px]:w-[8.5rem] sm:w-auto sm:max-w-none"
       >
-        {travelerProfiles.map((item) => (
+        {visibleTravelerProfiles.map((item) => (
           <option key={item.countryCode} value={item.countryCode}>
             {item.flag} {item.nativeName}
           </option>

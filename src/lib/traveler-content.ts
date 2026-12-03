@@ -136,14 +136,18 @@ export function getTravelerCityGuides(
 }
 
 const popularGuideKeys = [
-  ["japan", "tokyo", "lost-passport"],
-  ["thailand", "bangkok", "lost-phone"],
-  ["japan", "tokyo", "scam"],
+  ["japan", "tokyo", "hospital"],
+  ["japan", "osaka", "lost-passport"],
   ["thailand", "bangkok", "scam"],
+  ["vietnam", "danang", "lost-passport"],
+  ["taiwan", "taipei", "hospital"],
+  ["philippines", "cebu", "hospital"],
+  ["japan", "tokyo", "lost-phone"],
+  ["thailand", "bangkok", "lost-phone"],
   ["vietnam", "ho-chi-minh-city", "hospital"],
   ["taiwan", "taipei", "police-report"],
   ["philippines", "manila", "lost-passport"],
-  ["vietnam", "ho-chi-minh-city", "lost-passport"],
+  ["japan", "sapporo", "hospital"],
 ] as const;
 
 export function getPopularTravelerGuides(traveler: TravelerCode, limit = 7) {

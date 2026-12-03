@@ -272,20 +272,20 @@ export function CountryQualitySection({
   const examples = emergencyExamples(profile, incidents);
 
   return (
-    <section className="mb-12 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm md:p-8">
-      <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{c.countryEyebrow}</p>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-950">
+    <section className="mb-12 rounded-[2rem] border border-[#173c32]/10 bg-white p-5 shadow-sm md:p-8">
+      <p className="text-xs font-black tracking-[.14em] text-[#0f766e]">{c.countryEyebrow}</p>
+      <h2 className="mt-2 text-2xl font-black tracking-[-0.03em] text-[#10221d]">
         {c.countryTitle(countryName)}
       </h2>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-700">
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-[#52645e]">
         {c.countryBody(countryName, cityNames, examples)}
       </p>
-      <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-        <h3 className="text-sm font-bold text-blue-950">{c.commonQuestionsTitle}</h3>
-        <ul className="mt-3 grid gap-2 text-sm leading-6 text-blue-900 md:grid-cols-2">
+      <div className="mt-6 rounded-2xl border border-[#0f766e]/15 bg-[#dff7ef]/55 p-5">
+        <h3 className="text-sm font-black text-[#10221d]">{c.commonQuestionsTitle}</h3>
+        <ul className="mt-3 grid gap-2 text-sm leading-6 text-[#31443d] md:grid-cols-2">
           {c.commonQuestions.map((item) => (
             <li key={item} className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f766e]" />
               <span>{item}</span>
             </li>
           ))}
@@ -306,21 +306,21 @@ export function CityQualitySection({
   const cityName = travelerName(profile, city.slug, city.name.en);
 
   return (
-    <section className="mb-12 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm md:p-8">
-      <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{c.cityEyebrow}</p>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-950">
+    <section className="mb-12 rounded-[2rem] border border-[#173c32]/10 bg-white p-5 shadow-sm md:p-8">
+      <p className="text-xs font-black tracking-[.14em] text-[#0f766e]">{c.cityEyebrow}</p>
+      <h2 className="mt-2 text-2xl font-black tracking-[-0.03em] text-[#10221d]">
         {c.cityTitle(cityName)}
       </h2>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-700">
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-[#52645e]">
         {c.cityBody(countryName, cityName)}
       </p>
       <div className="mt-6 grid gap-3 md:grid-cols-2">
         {incidents.map((incident) => (
-          <article key={incident} className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
-            <h3 className="text-sm font-bold text-gray-950">
+          <article key={incident} className="rounded-2xl border border-[#173c32]/10 bg-[#f6f7f2] p-4">
+            <h3 className="text-sm font-bold text-[#10221d]">
               {travelerIncident(profile, incident)}
             </h3>
-            <p className="mt-2 text-sm leading-6 text-gray-700">{c.detailCardBody}</p>
+            <p className="mt-2 text-sm leading-6 text-[#52645e]">{c.detailCardBody}</p>
           </article>
         ))}
       </div>

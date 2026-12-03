@@ -13,6 +13,12 @@ import {
   buildTravelerItemListJsonLd,
   buildWebsiteJsonLd,
 } from "@/lib/seo";
+import {
+  indexableKoreanCityKeys,
+  indexableKoreanGuideKeys,
+  isAdsenseReadyCity,
+  isAdsenseReadyTravelerProfile,
+} from "@/lib/quality";
 import { incidentTypes, type IncidentType } from "@/lib/site-config";
 import { getTravelerDestinations } from "@/lib/traveler-destinations";
 import { getPopularTravelerGuides, type TravelerGuide } from "@/lib/traveler-content";
@@ -29,6 +35,19 @@ export async function generateMetadata({ params }: { params: Promise<{ traveler:
 }
 
 const priorityIncidents: IncidentType[] = ["lost-phone", "scam", "police-report", "lost-passport", "hospital", "lost-wallet"];
+
+/**
+ * 상황별 빠른 진입 카드의 대표 상세 가이드 경로.
+ * noindex인 검색 결과 페이지 대신 검증 완료된 핵심 가이드로 직접 연결해 이탈률을 줄입니다.
+ */
+const featuredIncidentPath: Record<IncidentType, string> = {
+  "lost-phone": "/japan/tokyo/lost-phone",
+  scam: "/thailand/bangkok/scam",
+  "police-report": "/japan/osaka/police-report",
+  "lost-passport": "/japan/osaka/lost-passport",
+  hospital: "/japan/tokyo/hospital",
+  "lost-wallet": "/taiwan/taipei/lost-wallet",
+};
 
 function GuideCard({ guide, profile, index }: { guide: TravelerGuide; profile: TravelerProfile; index: number }) {
   return (
@@ -59,8 +78,12 @@ export default async function TravelerHomePage({ params }: { params: Promise<{ t
   if (!profile) notFound();
   const ui = travelerUi(profile);
   const destinations = getTravelerDestinations(profile);
-  const popularGuides = getPopularTravelerGuides(profile.code, 6);
-  const cityCount = destinations.reduce((sum, country) => sum + country.cities.length, 0);
+  const isReadyProfile = isAdsenseReadyTravelerProfile(profile);
+  const popularGuides = getPopularTravelerGuides(profile.code, isReadyProfile ? 9 : 6);
+  const cityCount = isReadyProfile
+    ? indexableKoreanCityKeys.size
+    : destinations.reduce((sum, country) => sum + country.cities.length, 0);
+  const guideCount = isReadyProfile ? indexableKoreanGuideKeys.size : cityCount * 6;
   const isKo = profile.language === "ko";
   const copy = homeCopy(profile);
   const faqJsonLd = buildFaqJsonLd([
@@ -93,7 +116,7 @@ export default async function TravelerHomePage({ params }: { params: Promise<{ t
               <button className="rounded-xl bg-[#c8f169] px-5 py-3.5 text-sm font-black text-[#10221d] transition hover:bg-[#d9ff82] active:scale-[.98]">{copy.searchButton}</button>
             </Form>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#93aaa2]">
-              <span>● {destinations.length} {copy.countries}</span><span>● {cityCount} {copy.cities}</span><span>● {cityCount * 6} {copy.guides}</span>
+              <span>● {destinations.length} {copy.countries}</span><span>● {cityCount} {copy.cities}</span><span>● {guideCount} {copy.guides}</span>
             </div>
           </div>
 
@@ -122,7 +145,15 @@ export default async function TravelerHomePage({ params }: { params: Promise<{ t
           </div>
           <div className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
             {priorityIncidents.map((incident, index) => (
-              <Link key={incident} href={`/${profile.code}/search?incident=${incident}`} className="group min-h-40 rounded-[1.5rem] border border-[#173c32]/10 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:bg-[#10221d] hover:text-white">
+              <Link
+                key={incident}
+                href={
+                  isReadyProfile
+                    ? `/${profile.code}${featuredIncidentPath[incident]}`
+                    : `/${profile.code}/search?incident=${incident}`
+                }
+                className="group min-h-40 rounded-[1.5rem] border border-[#173c32]/10 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:bg-[#10221d] hover:text-white"
+              >
                 <span className="text-2xl">{incidentIcons[incident]}</span>
                 <span className="mt-10 block text-sm font-black leading-snug">{travelerIncident(profile, incident)}</span>
                 <span className="mt-2 block text-[10px] font-bold text-[#9aaba4] group-hover:text-[#c8f169]">0{index + 1} · OPEN →</span>
@@ -139,13 +170,27 @@ export default async function TravelerHomePage({ params }: { params: Promise<{ t
               <p className="mt-4 max-w-md leading-7 text-[#61716b]">{copy.browseSub}</p>
             </div>
             <div className="divide-y divide-[#173c32]/10 border-y border-[#173c32]/10">
-              {destinations.map((country, index) => (
-                <Link key={country.slug} href={`/${profile.code}/${country.slug}`} className="group grid grid-cols-[3rem_1fr_auto] items-center gap-3 py-6">
-                  <span className="text-xs font-black text-[#9aaba4]">0{index + 1}</span>
-                  <span><strong className="block text-xl font-black tracking-tight group-hover:text-[#0f766e]">{travelerName(profile, country.slug, country.name.en)}</strong><small className="mt-1 block text-[#788983]">{country.cities.map((c) => travelerName(profile, c.slug, c.name.en)).join(" · ")}</small></span>
-                  <span className="grid h-11 w-11 place-items-center rounded-full border border-[#173c32]/15 transition group-hover:bg-[#c8f169]">↗</span>
-                </Link>
-              ))}
+              {destinations.map((country, index) => {
+                const displayCities = isReadyProfile
+                  ? country.cities.filter((c) => isAdsenseReadyCity(profile.code, country.slug, c.slug))
+                  : country.cities;
+                return (
+                  <Link key={country.slug} href={`/${profile.code}/${country.slug}`} className="group grid grid-cols-[3rem_1fr_auto] items-center gap-3 py-6">
+                    <span className="text-xs font-black text-[#9aaba4]">0{index + 1}</span>
+                    <span>
+                      <strong className="block text-xl font-black tracking-tight group-hover:text-[#0f766e]">
+                        {travelerName(profile, country.slug, country.name.en)}
+                      </strong>
+                      <small className="mt-1 block text-[#788983]">
+                        {(displayCities.length > 0 ? displayCities : country.cities)
+                          .map((c) => travelerName(profile, c.slug, c.name.en))
+                          .join(" · ")}
+                      </small>
+                    </span>
+                    <span className="grid h-11 w-11 place-items-center rounded-full border border-[#173c32]/15 transition group-hover:bg-[#c8f169]">↗</span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>

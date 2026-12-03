@@ -1,4 +1,9 @@
 import Link from "next/link";
+import {
+  isAdsenseReadyCity,
+  isAdsenseReadyGuide,
+  isAdsenseReadyTravelerProfile,
+} from "@/lib/quality";
 import type { CountryConfig, IncidentType } from "@/lib/site-config";
 import type { TravelerProfile } from "@/lib/traveler-profiles";
 import { travelerIncident, travelerName } from "@/lib/traveler-ui";
@@ -248,28 +253,43 @@ interface CountryIntentClusterProps {
 export function CountryIntentCluster({ profile, country, incidents }: CountryIntentClusterProps) {
   const copy = sectionCopy(profile, "country");
   const countryName = travelerName(profile, country.slug, country.name.en);
+  const isReadyProfile = isAdsenseReadyTravelerProfile(profile);
+  const visibleCities = isReadyProfile
+    ? country.cities.filter((city) => isAdsenseReadyCity(profile.code, country.slug, city.slug))
+    : country.cities;
+  const targetCities = visibleCities.length > 0 ? visibleCities : country.cities;
 
   return (
-    <section className="mb-12 rounded-3xl border border-blue-100 bg-blue-50/60 p-5 md:p-8">
-      <p className="text-xs font-bold uppercase tracking-wide text-blue-700">{copy.eyebrow}</p>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-950">
+    <section className="mb-12 rounded-[2rem] border border-[#173c32]/10 bg-[#f6f7f2] p-5 md:p-8">
+      <p className="text-xs font-black tracking-[.14em] text-[#0f766e]">{copy.eyebrow}</p>
+      <h2 className="mt-2 text-2xl font-black tracking-[-0.03em] text-[#10221d]">
         {countryName} · {copy.title}
       </h2>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-700">{copy.description}</p>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-[#52645e]">{copy.description}</p>
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        {country.cities.map((city) => {
+        {targetCities.map((city) => {
           const cityName = travelerName(profile, city.slug, city.name.en);
+          const readyIncidents = isReadyProfile
+            ? incidents.filter((incident) =>
+                isAdsenseReadyGuide(profile.code, country.slug, city.slug, incident),
+              )
+            : incidents;
+          const targetIncidents = readyIncidents.length > 0 ? readyIncidents : incidents;
+
           return (
-            <article key={city.slug} className="rounded-2xl border border-white bg-white p-4 shadow-sm">
-              <Link href={`/${profile.code}/${country.slug}/${city.slug}`} className="font-bold text-gray-950 hover:text-blue-700">
+            <article key={city.slug} className="rounded-2xl border border-[#173c32]/10 bg-white p-5 shadow-sm">
+              <Link
+                href={`/${profile.code}/${country.slug}/${city.slug}`}
+                className="text-base font-black text-[#10221d] transition hover:text-[#0f766e]"
+              >
                 {cityName}
               </Link>
               <div className="mt-3 grid gap-2">
-                {incidents.map((incident) => (
+                {targetIncidents.map((incident) => (
                   <Link
                     key={incident}
                     href={`/${profile.code}/${country.slug}/${city.slug}/${incident}`}
-                    className="rounded-xl bg-gray-50 px-3 py-2 text-sm leading-5 text-gray-700 hover:bg-blue-50 hover:text-blue-800"
+                    className="rounded-xl bg-[#f6f7f2] px-3.5 py-2.5 text-sm leading-5 text-[#31443d] transition hover:bg-[#dff7ef] hover:text-[#0f5e57]"
                   >
                     {questionFor(profile, incident, cityName)}
                   </Link>
@@ -293,23 +313,30 @@ interface CityIntentClusterProps {
 export function CityIntentCluster({ profile, country, city, incidents }: CityIntentClusterProps) {
   const copy = sectionCopy(profile, "city");
   const cityName = travelerName(profile, city.slug, city.name.en);
+  const isReadyProfile = isAdsenseReadyTravelerProfile(profile);
+  const readyIncidents = isReadyProfile
+    ? incidents.filter((incident) =>
+        isAdsenseReadyGuide(profile.code, country.slug, city.slug, incident),
+      )
+    : incidents;
+  const targetIncidents = readyIncidents.length > 0 ? readyIncidents : incidents;
 
   return (
-    <section className="mb-12 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm md:p-8">
-      <p className="text-xs font-bold uppercase tracking-wide text-blue-700">{copy.eyebrow}</p>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-950">
+    <section className="mb-12 rounded-[2rem] border border-[#173c32]/10 bg-white p-5 shadow-sm md:p-8">
+      <p className="text-xs font-black tracking-[.14em] text-[#0f766e]">{copy.eyebrow}</p>
+      <h2 className="mt-2 text-2xl font-black tracking-[-0.03em] text-[#10221d]">
         {cityName} · {copy.title}
       </h2>
-      <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-600">{copy.description}</p>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-[#52645e]">{copy.description}</p>
       <div className="mt-6 grid gap-3 md:grid-cols-2">
-        {incidents.map((incident) => (
+        {targetIncidents.map((incident) => (
           <Link
             key={incident}
             href={`/${profile.code}/${country.slug}/${city.slug}/${incident}`}
-            className="rounded-2xl border border-gray-200 bg-gray-50 p-4 transition hover:border-blue-300 hover:bg-blue-50"
+            className="rounded-2xl border border-[#173c32]/10 bg-[#f6f7f2] p-4 transition hover:-translate-y-0.5 hover:border-[#0f766e]/40 hover:bg-[#dff7ef]/60"
           >
-            <p className="text-xs font-semibold text-blue-700">{travelerIncident(profile, incident)}</p>
-            <h3 className="mt-1 text-sm font-bold leading-6 text-gray-950">
+            <p className="text-xs font-bold text-[#0f766e]">{travelerIncident(profile, incident)}</p>
+            <h3 className="mt-1 text-sm font-bold leading-6 text-[#10221d]">
               {questionFor(profile, incident, cityName)}
             </h3>
           </Link>
