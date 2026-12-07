@@ -54,7 +54,7 @@ export function MobileNav({ locale, traveler }: MobileNavProps) {
             onClick={() => setOpen(false)}
           />
           <nav
-            className="fixed right-0 top-0 z-50 flex h-dvh w-[min(20rem,calc(100vw-1rem))] flex-col border-l border-gray-200 bg-white p-4 shadow-2xl"
+            className="fixed right-0 top-0 z-50 flex h-dvh w-[min(20rem,calc(100vw-1rem))] flex-col overflow-y-auto border-l border-gray-200 bg-white p-4 shadow-2xl"
             aria-label="Mobile"
           >
             <div className="mb-6 flex items-center justify-between gap-3">
@@ -89,6 +89,43 @@ export function MobileNav({ locale, traveler }: MobileNavProps) {
                   >
                     {responseCopy[traveler.language].prep}
                   </Link>
+                </li>
+              )}
+              {traveler && (
+                <li className="pt-2">
+                  <p className="px-3 pb-1 text-[11px] font-black uppercase tracking-wider text-[#0f766e]">
+                    {traveler.language === "ko" ? "비상 도구 (무료·로컬)" : "Emergency Tools"}
+                  </p>
+                  <div className="space-y-1 rounded-xl bg-[#f8faf7] p-1.5">
+                    <Link
+                      href={`/${traveler.code}/tools/emergency-card`}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm font-bold text-[#10221d] hover:bg-white hover:text-[#0f766e]"
+                    >
+                      {traveler.language === "ko" ? "🪪 잠금화면 비상 연락 카드" : "🪪 Lockscreen ICE Card"}
+                    </Link>
+                    <Link
+                      href={`/${traveler.code}/tools/phrase-card`}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm font-bold text-[#10221d] hover:bg-white hover:text-[#0f766e]"
+                    >
+                      {traveler.language === "ko" ? "🔊 현지 긴급 소통 카드" : "🔊 Emergency Phrase Card"}
+                    </Link>
+                    <Link
+                      href={`/${traveler.code}/tools/insurance-calc`}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm font-bold text-[#10221d] hover:bg-white hover:text-[#0f766e]"
+                    >
+                      {traveler.language === "ko" ? "💰 여행자보험 보상액 계산기" : "💰 Insurance Calculator"}
+                    </Link>
+                    <Link
+                      href={`/${traveler.code}/tools/lost-phone`}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm font-bold text-[#10221d] hover:bg-white hover:text-[#0f766e]"
+                    >
+                      {traveler.language === "ko" ? "📱 휴대폰 분실 대응 체크리스트" : "📱 Lost Phone Checklist"}
+                    </Link>
+                  </div>
                 </li>
               )}
               {traveler && (
