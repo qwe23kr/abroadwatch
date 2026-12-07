@@ -42,6 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const [suffix, priority] of [
       ["/prepare", 0.96],
       ["/tools/lost-phone", 0.92],
+      ["/tools/emergency-card", 0.94],
+      ["/tools/phrase-card", 0.94],
+      ["/tools/insurance-calc", 0.94],
       ["/claims", 0.9],
     ] as const) {
       entries.push({

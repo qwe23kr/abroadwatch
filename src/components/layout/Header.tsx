@@ -51,6 +51,46 @@ export function Header({ locale, traveler }: HeaderProps) {
             </Link>
           )}
           {traveler && (
+            <div className="group relative">
+              <button
+                type="button"
+                className="inline-flex items-center rounded-full px-4 py-2.5 text-sm font-bold text-[#52645e] transition hover:bg-white hover:text-[#0f766e]"
+                aria-haspopup="true"
+              >
+                {traveler.language === "ko" ? "비상 도구" : "Tools"}
+                <span className="ml-1 text-xs" aria-hidden="true">⌄</span>
+              </button>
+              <div className="invisible absolute left-0 top-full z-50 w-60 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="rounded-2xl border border-[#173c32]/10 bg-white p-2 shadow-xl">
+                  <Link
+                    href={`/${traveler.code}/tools/emergency-card`}
+                    className="block rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#10221d] hover:bg-[#f1f5ef] hover:text-[#0f766e]"
+                  >
+                    {traveler.language === "ko" ? "🪪 잠금화면 비상 연락 카드" : "🪪 Lockscreen ICE Card"}
+                  </Link>
+                  <Link
+                    href={`/${traveler.code}/tools/phrase-card`}
+                    className="block rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#10221d] hover:bg-[#f1f5ef] hover:text-[#0f766e]"
+                  >
+                    {traveler.language === "ko" ? "🔊 현지 긴급 소통 카드" : "🔊 Emergency Phrase Card"}
+                  </Link>
+                  <Link
+                    href={`/${traveler.code}/tools/insurance-calc`}
+                    className="block rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#10221d] hover:bg-[#f1f5ef] hover:text-[#0f766e]"
+                  >
+                    {traveler.language === "ko" ? "💰 여행자보험 보상액 계산기" : "💰 Insurance Calculator"}
+                  </Link>
+                  <Link
+                    href={`/${traveler.code}/tools/lost-phone`}
+                    className="block rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#10221d] hover:bg-[#f1f5ef] hover:text-[#0f766e]"
+                  >
+                    {traveler.language === "ko" ? "📱 휴대폰 분실 대응 체크리스트" : "📱 Lost Phone Checklist"}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+          {traveler && (
             <Link
               href={`/${traveler.code}/claims`}
               className="rounded-full px-4 py-2.5 text-sm font-bold text-[#52645e] transition hover:bg-white hover:text-[#0f766e]"
